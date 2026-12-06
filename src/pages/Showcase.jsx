@@ -8,6 +8,7 @@ import ImageModal from '../components/ui/ImageModal';
 import OptimizedImage from '../components/ui/OptimizedImage';
 import { COLLECTIONS } from '../data/collections';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function Showcase() {
   usePageMeta({
@@ -34,7 +35,7 @@ export default function Showcase() {
       <section className="relative overflow-hidden pt-28 pb-14 sm:pt-34 sm:pb-18">
         <div className="absolute inset-0">
           <img
-            src="/images/sparklers-wide.webp"
+            src={assetUrl('/images/sparklers-wide.webp')}
             alt="Golden festive sparklers glowing against midnight crimson bokeh"
             className="h-full w-full object-cover opacity-35"
           />

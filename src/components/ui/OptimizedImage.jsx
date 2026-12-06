@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function OptimizedImage({
   src,
@@ -18,7 +19,7 @@ export default function OptimizedImage({
         />
       )}
       <img
-        src={src}
+        src={assetUrl(src)}
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"

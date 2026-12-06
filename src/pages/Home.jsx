@@ -14,6 +14,7 @@ import Button from '../components/ui/Button';
 import { FAQS } from '../data/faqs';
 import { BUSINESS_CONFIG } from '../config/business';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function Home() {
   usePageMeta({
@@ -40,7 +41,7 @@ export default function Home() {
       <section className="relative overflow-hidden border-y border-[#FFD354]/15 py-24 sm:py-32">
         <div className="absolute inset-0">
           <img
-            src="/images/fountains-wide.webp"
+            src={assetUrl('/images/fountains-wide.webp')}
             alt="Twin golden courtyard fountains spraying warm sparks at night"
             loading="lazy"
             className="h-full w-full object-cover opacity-40"

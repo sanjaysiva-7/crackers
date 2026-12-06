@@ -6,6 +6,7 @@ import { ArrowRight, Headphones, ShieldCheck, Sparkles, Users } from 'lucide-rea
 import ParticleBackground from '../effects/ParticleBackground';
 import FireworksCanvas from '../effects/FireworksCanvas';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { assetUrl } from '../../utils/assetUrl';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -140,9 +141,9 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 will-change-transform"
       >
         <picture>
-          <source media="(max-width: 767px)" srcSet="/images/hero-diwali-mobile.webp" />
+          <source media="(max-width: 767px)" srcSet={assetUrl('/images/hero-diwali-mobile.webp')} />
           <img
-            src="/images/hero-diwali-family.webp"
+            src={assetUrl('/images/hero-diwali-family.webp')}
             alt="Indian family sitting on a terrace watching golden and crimson Diwali fireworks"
             fetchPriority="high"
             className="h-full w-full object-cover object-center"

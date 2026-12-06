@@ -6,6 +6,7 @@ import OptimizedImage from '../components/ui/OptimizedImage';
 import Button from '../components/ui/Button';
 import { CELEBRATIONS } from '../data/celebrations';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function Celebrations() {
   usePageMeta({
@@ -20,7 +21,7 @@ export default function Celebrations() {
       <section className="relative overflow-hidden pt-28 pb-16 sm:pt-34 sm:pb-20">
         <div className="absolute inset-0">
           <img
-            src="/images/community-gathering.webp"
+            src={assetUrl('/images/community-gathering.webp')}
             alt="Evening community celebration beneath warm glowing sky lanterns"
             className="h-full w-full object-cover opacity-38"
           />

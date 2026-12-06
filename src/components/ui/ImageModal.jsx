@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { assetUrl } from '../../utils/assetUrl';
 
 export default function ImageModal({ item, onClose, onPrev, onNext, hasNav = false }) {
   useEffect(() => {
@@ -71,7 +72,7 @@ export default function ImageModal({ item, onClose, onPrev, onNext, hasNav = fal
 
             <div className="relative aspect-[16/10] w-full bg-[#080810]">
               <img
-                src={item.image}
+                src={assetUrl(item.image)}
                 alt={item.title}
                 className="h-full w-full object-cover"
               />

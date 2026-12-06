@@ -16,6 +16,7 @@ import {
 import { BUSINESS_CONFIG } from '../config/business';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { assetUrl } from '../utils/assetUrl';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -68,7 +69,7 @@ export default function About() {
       <section className="relative overflow-hidden pt-28 pb-20 sm:pt-34 sm:pb-24">
         <div className="absolute inset-0">
           <img
-            src="/images/lanterns-wide.webp"
+            src={assetUrl('/images/lanterns-wide.webp')}
             alt="Warm evening sky lanterns symbolizing festive unity"
             className="h-full w-full object-cover opacity-35"
           />
