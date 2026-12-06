@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://example-fireworks-brand.in/sitemap.xml
+

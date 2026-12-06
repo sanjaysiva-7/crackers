@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F9F5EF;
+  --color-midnight: #081725;
+  --color-crimson: #B90012;
+  --color-gold-glow: #FFD354;
+  --color-warm-orange: #F59E42;
+  --color-obsidian: #081725;
+  --color-obsidian-soft: #0F2033;
+  --color-fire-orange: #F59E42;
+  --color-muted: #A1A1AA;
+
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-primary: #081725;
+    --bg-secondary: #0F2033;
+    --accent-orange: #F59E42;
+    --accent-gold: #FFD354;
+    --accent-crimson: #B90012;
+    --text-primary: #FFFFFF;
+    --text-secondary: #D4D4D8;
+  }
+
+  html {
+    background-color: #081725;
+    color: #FFFFFF;
+    font-family: var(--font-body);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #081725;
+    color: #FFFFFF;
+    line-height: 1.65;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  h1, h2 {
+    font-family: var(--font-heading);
+    letter-spacing: 0.015em;
+  }
+
+  h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: 0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F7C948;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+/* Subtle luxury grain noise overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Harmonized midnight-navy alternating section surfaces */
+.bg-luxury-primary {
+  background-color: rgba(8, 23, 37, 0.72);
+  background-image:
+    radial-gradient(ellipse 75% 50% at 50% 0%, rgba(245, 158, 66, 0.08), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 85% 90%, rgba(185, 0, 18, 0.07), transparent 70%);
+}
+
+.bg-luxury-secondary {
+  background-color: rgba(13, 32, 51, 0.88);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 20% 0%, rgba(255, 211, 84, 0.07), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 90% 100%, rgba(245, 158, 66, 0.07), transparent 70%);
+  border-top: 1px solid rgba(255, 211, 84, 0.14);
+  border-bottom: 1px solid rgba(255, 211, 84, 0.1);
+}
+
+@media (min-width: 768px) {
+  .bg-luxury-secondary {
+    background-color: rgba(13, 32, 51, 0.72);
+    backdrop-filter: blur(14px);
+  }
+}
+
+/* Burnished gold -> warm orange -> crimson gradients */
+.text-festive-gradient {
+  background: linear-gradient(125deg, #FFF3C4 0%, #FFD354 38%, #F59E42 72%, #E11D48 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(130deg, #FFF5CC 0%, #FFD354 50%, #F59E42 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Sculptural glassmorphism with top specular highlight */
+.glass-card {
+  background: linear-gradient(155deg, rgba(16, 36, 56, 0.84) 0%, rgba(8, 23, 37, 0.76) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.12),
+    0 22px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Modern luxury card with subtle animated golden-crimson border & inner light */
+.glow-border-card {
+  position: relative;
+  border-radius: 1.35rem;
+  background: linear-gradient(160deg, rgba(16, 36, 56, 0.9) 0%, rgba(8, 23, 37, 0.88) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 179, 0.12),
+    0 20px 48px rgba(0, 0, 0, 0.48);
+  isolation: isolate;
+}
+
+.glow-border-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    130deg,
+    rgba(247, 201, 72, 0.45),
+    rgba(255, 122, 24, 0.34),
+    rgba(244, 63, 94, 0.3),
+    rgba(255, 255, 255, 0.05)
+  );
+  background-size: 220% 220%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+  transition: opacity 0.35s ease, background-position 0.6s ease;
+  opacity: 0.55;
+}
+
+.glow-border-card:hover::before {
+  opacity: 1;
+  background-position: 100% 50%;
+}
+
+/* Subtle horizontal marquee & flowing silk wave animations */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes silk-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(-1.5%, 1.2%, 0) scale(1.06);
+  }
+}
+
+@keyframes silk-drift-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(1.5%, -1%, 0) scale(1.05);
+  }
+}
+
+.animate-silk-drift {
+  animation: silk-drift 18s ease-in-out infinite;
+}
+
+.animate-silk-drift-reverse {
+  animation: silk-drift-reverse 22s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07070D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 122, 24, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(247, 201, 72, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
